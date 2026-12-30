@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -7,6 +8,8 @@ import { scaleIn, withDelay } from "@/lib/motion";
 import { LaptopFrame, PhoneFrame, TabletFrame } from "@/components/ui/DeviceFrame";
 
 function NotebookScreen() {
+  const { t } = useLocale();
+
   return (
     <div className="flex h-full flex-col justify-between gap-3 p-4">
       <div className="flex items-center justify-between">
@@ -14,13 +17,13 @@ function NotebookScreen() {
           LS Store
         </span>
         <div className="flex gap-3 text-[8px] text-gray-400">
-          <span>Início</span>
-          <span>Categorias</span>
-          <span>Novidades</span>
+          <span>{t("Início")}</span>
+          <span>{t("Categorias")}</span>
+          <span>{t("Novidades")}</span>
         </div>
       </div>
       <div className="flex h-24 items-center justify-center rounded-lg bg-gray-100">
-        <span className="text-xs text-gray-400">Banner Principal</span>
+        <span className="text-xs text-gray-400">{t("Banner Principal")}</span>
       </div>
       <div className="grid grid-cols-3 gap-2">
         {[1, 2, 3].map((i) => (
@@ -62,14 +65,16 @@ function PhoneScreen() {
 }
 
 function TabletScreen() {
+  const { t } = useLocale();
+
   return (
     <div className="flex h-full flex-col gap-3 p-4">
       <div className="flex items-center justify-between">
         <span className="text-xs font-bold">LS Store — Dashboard</span>
         <div className="flex gap-2 text-[8px] text-gray-400">
-          <span>Visão Geral</span>
-          <span>Produtos</span>
-          <span>Pedidos</span>
+          <span>{t("Visão Geral")}</span>
+          <span>{t("Produtos")}</span>
+          <span>{t("Pedidos")}</span>
         </div>
       </div>
       <div className="grid grid-cols-4 gap-2">
@@ -77,14 +82,14 @@ function TabletScreen() {
           <div key={i} className="rounded-lg bg-gray-50 p-2 text-center">
             <div className="text-[8px] text-gray-400">KPI {i}</div>
             <div className="text-sm font-bold text-gray-900">
-              {["R$ 12.4k", "4.7%", "847", "2.3k"][i - 1]}
+              {t(["R$ 12.4k", "4.7%", "847", "2.3k"][i - 1])}
             </div>
           </div>
         ))}
       </div>
       <div className="grid grid-cols-2 gap-2">
         <div className="h-20 rounded-lg bg-gray-50 p-2">
-          <div className="mb-1 text-[8px] text-gray-400">Vendas</div>
+          <div className="mb-1 text-[8px] text-gray-400">{t("Vendas")}</div>
           <div className="flex h-12 items-end gap-1">
             {[40, 65, 45, 80, 55, 70, 90].map((h, i) => (
               <div key={i} className="flex-1 rounded-t bg-gray-900" style={{ height: `${h}%` }} />
@@ -92,7 +97,7 @@ function TabletScreen() {
           </div>
         </div>
         <div className="h-20 rounded-lg bg-gray-50 p-2">
-          <div className="mb-1 text-[8px] text-gray-400">Categorias</div>
+          <div className="mb-1 text-[8px] text-gray-400">{t("Categorias")}</div>
           <div className="flex h-12 items-center justify-center">
             <div className="h-10 w-10 rounded-full border-4 border-gray-900 border-t-gray-200" />
           </div>
@@ -103,16 +108,17 @@ function TabletScreen() {
 }
 
 export default function Plataforma() {
+  const { t } = useLocale();
   return (
-    <section id="solucao" className="overflow-hidden bg-gray-50 py-16 sm:py-20 md:py-32">
+    <section className="overflow-hidden bg-gray-50 py-16 sm:py-20 md:py-32">
       <Container>
         <SectionHeading
-          eyebrow="A Plataforma"
+          eyebrow={t("A Plataforma")}
           title={
             <>
-              Design que converte.
+              {t("Design que converte.")}
               <br />
-              <span className="text-gray-400">Tecnologia que escala.</span>
+              <span className="text-gray-400">{t("Tecnologia que escala.")}</span>
             </>
           }
         />

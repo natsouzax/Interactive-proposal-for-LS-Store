@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -7,18 +8,19 @@ import { useRevealState } from "@/components/ui/Reveal";
 import { journeySteps } from "@/constants/jornada";
 
 export default function Jornada() {
+  const { t } = useLocale();
   const { ref, isInView } = useRevealState();
 
   return (
     <section ref={ref} className="overflow-hidden py-16 sm:py-20 md:py-32">
       <Container>
         <SectionHeading
-          eyebrow="Jornada do Cliente"
+          eyebrow={t("Jornada do Cliente")}
           title={
             <>
-              Do primeiro toque
+              {t("Do primeiro toque")}
               <br />
-              <span className="text-gray-400">à última compra.</span>
+              <span className="text-gray-400">{t("à última compra.")}</span>
             </>
           }
         />
@@ -31,7 +33,7 @@ export default function Jornada() {
               const Icon = step.icon;
               return (
                 <motion.div
-                  key={step.label}
+                  key={t(step.label)}
                   initial={{ opacity: 0, transform: "translateY(20px)" }}
                   animate={
                     isInView
@@ -53,8 +55,8 @@ export default function Jornada() {
                     )}
                   </motion.div>
                   <div className="text-center">
-                    <p className="text-xs font-semibold text-gray-900">{step.label}</p>
-                    <p className="mt-0.5 text-[10px] text-gray-400">{step.desc}</p>
+                    <p className="text-xs font-semibold text-gray-900">{t(step.label)}</p>
+                    <p className="mt-0.5 text-[10px] text-gray-400">{t(step.desc)}</p>
                   </div>
                 </motion.div>
               );

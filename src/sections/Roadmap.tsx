@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -8,21 +9,22 @@ import { cn } from "@/lib/utils";
 import { visionSteps } from "@/constants/roadmap";
 
 export default function Roadmap() {
+  const { t } = useLocale();
   const { ref, isInView } = useRevealState();
 
   return (
-    <section ref={ref} id="roadmap" className="overflow-hidden py-16 sm:py-20 md:py-32">
+    <section ref={ref} className="overflow-hidden py-16 sm:py-20 md:py-32">
       <Container size="narrow">
         <SectionHeading
-          eyebrow="Visão de Futuro"
+          eyebrow={t("Visão de Futuro")}
           title={
             <>
-              Muito além
+              {t("Muito além")}
               <br />
-              <span className="text-gray-400">de um site.</span>
+              <span className="text-gray-400">{t("de um site.")}</span>
             </>
           }
-          description="Esta plataforma foi pensada para crescer junto com a LS Store. Cada módulo é uma etapa na evolução do negócio."
+          description={t("Esta plataforma foi pensada para crescer junto com a LS Store. Cada módulo é uma etapa na evolução do negócio.")}
         />
 
         <div className="relative">
@@ -35,7 +37,7 @@ export default function Roadmap() {
 
               return (
                 <motion.div
-                  key={step.label}
+                  key={t(step.label)}
                   initial={{ opacity: 0, transform: "translateY(30px)" }}
                   animate={
                     isInView
@@ -72,10 +74,10 @@ export default function Roadmap() {
                       </div>
                       <div className="min-w-0 text-left">
                         <p className={cn("text-sm font-semibold", step.active ? "text-white" : "text-gray-900")}>
-                          {step.label}
+                          {t(step.label)}
                         </p>
                         <p className={cn("text-xs", step.active ? "text-gray-300" : "text-gray-400")}>
-                          {step.desc}
+                          {t(step.desc)}
                         </p>
                       </div>
                     </div>

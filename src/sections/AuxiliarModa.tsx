@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { Bot, Sparkles, ShoppingBag, Check, ChevronRight, RotateCcw } from "lucide-react";
@@ -13,6 +14,7 @@ import { cn, formatCurrency } from "@/lib/utils";
 type Step = (typeof auxiliarModaSteps)[number]["key"];
 
 export default function AuxiliarModa() {
+  const { locale, t } = useLocale();
   const [step, setStep] = useState<Step>("occasion");
   const [occasion, setOccasion] = useState<string | null>(null);
   const [style, setStyle] = useState<string | null>(null);
@@ -29,18 +31,18 @@ export default function AuxiliarModa() {
   };
 
   return (
-    <section id="lsmatch" className="overflow-hidden bg-gray-50 py-16 sm:py-20 md:py-32">
+    <section className="overflow-hidden bg-gray-50 py-16 sm:py-20 md:py-32">
       <Container size="narrow">
         <SectionHeading
           eyebrow="LS Match"
           title={
             <>
-              Seu assistente
+              {t("Seu assistente")}
               <br />
-              <span className="text-gray-400">de moda pessoal.</span>
+              <span className="text-gray-400">{t("de moda pessoal.")}</span>
             </>
           }
-          description="Responda algumas perguntas e a IA monta um look completo para você."
+          description={t("Responda algumas perguntas e a IA monta um look completo para você.")}
         />
 
         <Reveal delay={0.2}>
@@ -52,13 +54,13 @@ export default function AuxiliarModa() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-gray-900">LS Match</p>
-                  <p className="text-[10px] text-gray-400">Assistente de Moda IA</p>
+                  <p className="text-[10px] text-gray-400">{t("Assistente de Moda IA")}</p>
                 </div>
               </div>
               {step !== "occasion" && (
                 <button
                   onClick={handleReset}
-                  aria-label="Reiniciar assistente"
+                  aria-label={t("Reiniciar assistente")}
                   className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-50 hover:text-gray-600"
                 >
                   <RotateCcw size={14} />
@@ -79,7 +81,7 @@ export default function AuxiliarModa() {
                   >
                     {auxiliarModaSteps.findIndex((x) => x.key === step) > i ? <Check size={10} /> : s.num}
                   </div>
-                  <span className="hidden text-[10px] text-gray-400 sm:inline">{s.label}</span>
+                  <span className="hidden text-[10px] text-gray-400 sm:inline">{t(s.label)}</span>
                   {i < auxiliarModaSteps.length - 1 && (
                     <div className="mx-1 h-px flex-1 bg-gray-100" />
                   )}
@@ -103,7 +105,7 @@ export default function AuxiliarModa() {
                       </div>
                       <div className="rounded-2xl rounded-tl-sm bg-gray-50 px-4 py-3">
                         <p className="text-sm text-gray-700">
-                          Olá! 👋 Para qual ocasião procura um look?
+                          {t("Olá! 👋 Para qual ocasião procura um look?")}
                         </p>
                       </div>
                     </div>
@@ -119,7 +121,7 @@ export default function AuxiliarModa() {
                         >
                           <span className="text-xl">{o.emoji}</span>
                           <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
-                            {o.label}
+                            {t(o.label)}
                           </span>
                           <ChevronRight size={14} className="ml-auto text-gray-300 transition-colors group-hover:text-gray-600" />
                         </button>
@@ -142,7 +144,9 @@ export default function AuxiliarModa() {
                       </div>
                       <div className="rounded-2xl rounded-tl-sm bg-gray-50 px-4 py-3">
                         <p className="text-sm text-gray-700">
-                          Ótimo! Para {occasion?.toLowerCase()}, qual seu estilo preferido?
+                          {t("Ótimo! Para {occasion}, qual seu estilo preferido?", {
+                            occasion: t(occasion ?? "").toLocaleLowerCase(locale),
+                          })}
                         </p>
                       </div>
                     </div>
@@ -158,7 +162,7 @@ export default function AuxiliarModa() {
                         >
                           <span className="text-xl">{s.emoji}</span>
                           <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
-                            {s.label}
+                            {t(s.label)}
                           </span>
                           <ChevronRight size={14} className="ml-auto text-gray-300 transition-colors group-hover:text-gray-600" />
                         </button>
@@ -180,7 +184,7 @@ export default function AuxiliarModa() {
                         <Bot size={14} className="text-gray-600" />
                       </div>
                       <div className="rounded-2xl rounded-tl-sm bg-gray-50 px-4 py-3">
-                        <p className="text-sm text-gray-700">Perfeito! Qual faixa de preço prefere?</p>
+                        <p className="text-sm text-gray-700">{t("Perfeito! Qual faixa de preço prefere?")}</p>
                       </div>
                     </div>
                     <div className="flex flex-col gap-2 sm:ml-11">
@@ -195,7 +199,7 @@ export default function AuxiliarModa() {
                         >
                           <span className="text-xl">{p.emoji}</span>
                           <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
-                            {p.label}
+                            {t(p.label)}
                           </span>
                           <ChevronRight size={14} className="ml-auto text-gray-300 transition-colors group-hover:text-gray-600" />
                         </button>
@@ -218,8 +222,10 @@ export default function AuxiliarModa() {
                       </div>
                       <div className="rounded-2xl rounded-tl-sm bg-gray-50 px-4 py-3">
                         <p className="text-sm text-gray-700">
-                          Aqui está seu look <strong>{occasion?.toLowerCase()}</strong> estilo{" "}
-                          <strong>{style?.toLowerCase()}</strong>! ✨
+                          {t("Aqui está seu look {occasion} estilo {style}! ✨", {
+                            occasion: t(occasion ?? "").toLocaleLowerCase(locale),
+                            style: t(style ?? "").toLocaleLowerCase(locale),
+                          })}
                         </p>
                       </div>
                     </div>
@@ -227,7 +233,7 @@ export default function AuxiliarModa() {
                     <div className="space-y-2 sm:ml-11">
                       {outfit.map((item, i) => (
                         <motion.div
-                          key={item.name}
+                          key={t(item.name)}
                           initial={{ opacity: 0, transform: "translateY(10px)" }}
                           animate={{ opacity: 1, transform: "translateY(0px)" }}
                           transition={{ delay: i * 0.15 }}
@@ -235,9 +241,9 @@ export default function AuxiliarModa() {
                         >
                           <span className="text-2xl">{item.emoji}</span>
                           <div className="flex-1">
-                            <p className="text-sm font-medium text-gray-900">{item.name}</p>
+                            <p className="text-sm font-medium text-gray-900">{t(item.name)}</p>
                           </div>
-                          <span className="text-sm text-gray-500">{formatCurrency(item.price)}</span>
+                          <span className="text-sm text-gray-500">{formatCurrency(item.price, locale)}</span>
                         </motion.div>
                       ))}
 
@@ -247,8 +253,8 @@ export default function AuxiliarModa() {
                         transition={{ delay: 0.6 }}
                         className="flex items-center justify-between border-t border-gray-100 pt-3"
                       >
-                        <span className="text-sm font-semibold text-gray-900">Total do Look</span>
-                        <span className="text-lg font-bold text-gray-900">{formatCurrency(totalOutfit)}</span>
+                        <span className="text-sm font-semibold text-gray-900">{t("Total do Look")}</span>
+                        <span className="text-lg font-bold text-gray-900">{formatCurrency(totalOutfit, locale)}</span>
                       </motion.div>
 
                       <motion.div
@@ -259,7 +265,7 @@ export default function AuxiliarModa() {
                       >
                         <button className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-gray-900 text-sm font-medium text-white transition-colors hover:bg-gray-800">
                           <ShoppingBag size={14} />
-                          Adicionar look completo
+                          {t("Adicionar look completo")}
                         </button>
                       </motion.div>
                     </div>

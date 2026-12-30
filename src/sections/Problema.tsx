@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/Container";
@@ -9,6 +10,7 @@ import { fadeUp, withDelay } from "@/lib/motion";
 import { antesSteps, depoisSteps, type FlowStep } from "@/constants/problema";
 
 function AnimatedFlow({ steps, isInView }: { steps: FlowStep[]; isInView: boolean }) {
+  const { t } = useLocale();
   const [activeIndex, setActiveIndex] = useState(-1);
 
   useEffect(() => {
@@ -28,7 +30,7 @@ function AnimatedFlow({ steps, isInView }: { steps: FlowStep[]; isInView: boolea
         const Icon = step.icon;
         const isActive = index <= activeIndex;
         return (
-          <div key={step.label} className="flex w-full max-w-xs flex-col items-center">
+          <div key={t(step.label)} className="flex w-full max-w-xs flex-col items-center">
             <motion.div
               initial={{ opacity: 0.3, transform: "scale(0.8)" }}
               animate={
@@ -42,7 +44,7 @@ function AnimatedFlow({ steps, isInView }: { steps: FlowStep[]; isInView: boolea
               }`}
             >
               <Icon size={18} className={step.color} />
-              <span className="text-sm font-medium text-gray-700">{step.label}</span>
+              <span className="text-sm font-medium text-gray-700">{t(step.label)}</span>
             </motion.div>
             {index < steps.length - 1 && (
               <motion.div
@@ -61,22 +63,22 @@ function AnimatedFlow({ steps, isInView }: { steps: FlowStep[]; isInView: boolea
 }
 
 export default function Problema() {
+  const { t } = useLocale();
   const { ref, isInView } = useRevealState();
 
   return (
     <section
       ref={ref}
-      id="projeto"
       className="overflow-hidden bg-gray-50 py-16 sm:py-20 md:py-32"
     >
       <Container>
         <SectionHeading
-          eyebrow="O Problema"
+          eyebrow={t("O Problema")}
           title={
             <>
-              A diferença entre perder
+              {t("A diferença entre perder")}
               <br />
-              <span className="text-gray-400">e conquistar</span> um cliente.
+              <span className="text-gray-400">{t("e conquistar")}</span>{" "}{t("um cliente.")}
             </>
           }
         />
@@ -85,7 +87,7 @@ export default function Problema() {
           <Reveal variants={withDelay(fadeUp, 0.1)}>
             <div className="mb-8 text-center">
               <span className="text-xs font-semibold uppercase tracking-widest text-red-400">
-                Antes
+                {t("Antes")}
               </span>
             </div>
             <AnimatedFlow steps={antesSteps} isInView={isInView} />
@@ -94,7 +96,7 @@ export default function Problema() {
           <Reveal variants={withDelay(fadeUp, 0.3)}>
             <div className="mb-8 text-center">
               <span className="text-xs font-semibold uppercase tracking-widest text-green-600">
-                Depois
+                {t("Depois")}
               </span>
             </div>
             <AnimatedFlow steps={depoisSteps} isInView={isInView} />

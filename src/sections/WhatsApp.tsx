@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Send } from "lucide-react";
@@ -11,6 +12,8 @@ import { fadeUp, withDelay } from "@/lib/motion";
 import { messageLines, sellerReply, whatsappHighlights } from "@/constants/whatsapp";
 
 function SellerMessage() {
+  const { t } = useLocale();
+
   return (
     <motion.div
       initial={{ opacity: 0, transform: "translateY(10px)" }}
@@ -18,13 +21,14 @@ function SellerMessage() {
       className="ml-6 max-w-[80%] rounded-2xl rounded-tl-sm border border-gray-100 bg-white p-3 shadow-sm"
     >
       <p className="mb-1 text-xs font-semibold text-gray-900">LS Store</p>
-      <p className="text-[11px] leading-relaxed text-gray-600">{sellerReply}</p>
+      <p className="text-[11px] leading-relaxed text-gray-600">{t(sellerReply)}</p>
       <p className="mt-2 text-right text-[9px] text-gray-400">14:32</p>
     </motion.div>
   );
 }
 
 export default function WhatsApp() {
+  const { t } = useLocale();
   const { ref, isInView } = useRevealState();
   const [visibleLines, setVisibleLines] = useState(0);
   const [showSellerReply, setShowSellerReply] = useState(false);
@@ -44,18 +48,18 @@ export default function WhatsApp() {
   }, [isInView]);
 
   return (
-    <section ref={ref} id="whatsapp" className="overflow-hidden bg-gray-50 py-16 sm:py-20 md:py-32">
+    <section ref={ref} className="overflow-hidden bg-gray-50 py-16 sm:py-20 md:py-32">
       <Container>
         <SectionHeading
-          eyebrow="WhatsApp Inteligente"
+          eyebrow={t("WhatsApp Inteligente")}
           title={
             <>
-              Pedido pronto.
+              {t("Pedido pronto.")}
               <br />
-              <span className="text-gray-400">Venda feita.</span>
+              <span className="text-gray-400">{t("Venda feita.")}</span>
             </>
           }
-          description="O cliente envia tudo de uma vez. O vendedor recebe organizado. Menos perguntas, mais vendas."
+          description={t("O cliente envia tudo de uma vez. O vendedor recebe organizado. Menos perguntas, mais vendas.")}
         />
 
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
@@ -97,7 +101,7 @@ export default function WhatsApp() {
                             }
                             style={{ whiteSpace: "pre-line" }}
                           >
-                            {line}
+                            {t(line)}
                           </p>
                         </motion.div>
                       );
@@ -109,7 +113,7 @@ export default function WhatsApp() {
 
                 <div className="flex shrink-0 items-center gap-2 bg-[#F0F0F0] px-2 py-2">
                   <div className="flex-1 rounded-full bg-white px-3 py-1.5 text-[10px] text-gray-400">
-                    Mensagem
+                    {t("Mensagem")}
                   </div>
                   <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#075E54]">
                     <Send size={10} className="ml-0.5 text-white" />
@@ -122,22 +126,21 @@ export default function WhatsApp() {
           <Reveal variants={withDelay(fadeUp, 0.3)} className="space-y-8">
             <div>
               <h3 className="mb-3 font-[family-name:var(--font-playfair)] text-xl font-bold text-gray-900">
-                O vendedor recebe tudo organizado
+                {t("O vendedor recebe tudo organizado")}
               </h3>
               <p className="text-sm leading-relaxed text-gray-400">
-                Produto, quantidade, cor, tamanho e valor — tudo numa mensagem única.
-                Sem rodinha de perguntas. Sem cliente desistindo no meio.
+                {t("Produto, quantidade, cor, tamanho e valor — tudo numa mensagem única. Sem rodinha de perguntas. Sem cliente desistindo no meio.")}
               </p>
             </div>
 
             <div className="space-y-3">
               {whatsappHighlights.map((item) => (
                 <div
-                  key={item.text}
+                  key={t(item.text)}
                   className="flex items-center gap-3 rounded-xl border border-gray-100 bg-white p-3"
                 >
                   <span className="text-lg">{item.icon}</span>
-                  <span className="text-sm text-gray-700">{item.text}</span>
+                  <span className="text-sm text-gray-700">{t(item.text)}</span>
                 </div>
               ))}
             </div>

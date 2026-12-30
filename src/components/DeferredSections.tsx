@@ -34,8 +34,22 @@ function LazySection({ anchorId, loader, minHeight = "min-h-[360px]" }: LazySect
     return () => observer.disconnect();
   }, [Component, loader]);
 
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !Component || !anchorId || window.location.hash !== `#${anchorId}`) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      element.scrollIntoView({ behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [Component, anchorId]);
+
   return (
-    <div ref={ref} id={Component ? undefined : anchorId} className={Component ? undefined : minHeight}>
+    <div
+      ref={ref}
+      id={anchorId}
+      className={`${anchorId ? "scroll-mt-16 lg:scroll-mt-20" : ""} ${Component ? "" : minHeight}`}
+    >
       {Component ? <Component /> : null}
     </div>
   );

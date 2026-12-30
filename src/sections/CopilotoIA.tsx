@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Sparkles } from "lucide-react";
@@ -11,6 +12,7 @@ import { chatResponses } from "@/constants/dashboard-data";
 const questions = Object.keys(chatResponses);
 
 export default function CopilotoIA() {
+  const { t } = useLocale();
   const { ref, isInView } = useRevealState();
   const [messages, setMessages] = useState<{ role: "user" | "ai"; text: string }[]>([]);
   const [activeQuestion, setActiveQuestion] = useState(0);
@@ -33,15 +35,15 @@ export default function CopilotoIA() {
   }, [isInView]);
 
   return (
-    <section ref={ref} id="copiloto" className="overflow-hidden bg-gray-50 py-16 sm:py-20 md:py-32">
+    <section ref={ref} className="overflow-hidden bg-gray-50 py-16 sm:py-20 md:py-32">
       <Container size="narrow">
         <SectionHeading
           eyebrow="LS Copilot"
           title={
             <>
-              Inteligência ao seu
+              {t("Inteligência ao seu")}
               <br />
-              <span className="text-gray-400">alcance.</span>
+              <span className="text-gray-400">{t("alcance.")}</span>
             </>
           }
         />
@@ -77,7 +79,7 @@ export default function CopilotoIA() {
                           : "rounded-bl-sm bg-gray-50 text-gray-700"
                       }`}
                     >
-                      <p className="whitespace-pre-line text-sm leading-relaxed">{msg.text}</p>
+                      <p className="whitespace-pre-line text-sm leading-relaxed">{t(msg.text)}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -97,19 +99,19 @@ export default function CopilotoIA() {
             </div>
 
             <div className="border-t border-gray-100 px-4 py-4 sm:px-6">
-              <p className="mb-2 text-[10px] text-gray-400">Perguntas sugeridas:</p>
+              <p className="mb-2 text-[10px] text-gray-400">{t("Perguntas sugeridas:")}</p>
               <div className="flex flex-wrap gap-1.5">
                 {questions
                   .filter((_, i) => i >= activeQuestion)
                   .slice(0, 2)
                   .map((q) => (
                     <button
-                      key={q}
+                      key={t(q)}
                       onClick={() => handleQuestion(q)}
                       disabled={isTyping}
                       className="min-h-9 rounded-full border border-gray-100 bg-gray-50 px-3 text-xs text-gray-600 transition-colors hover:bg-gray-100 disabled:opacity-50"
                     >
-                      {q}
+                      {t(q)}
                     </button>
                   ))}
               </div>

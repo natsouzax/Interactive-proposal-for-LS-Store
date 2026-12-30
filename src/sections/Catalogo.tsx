@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
@@ -26,6 +27,8 @@ const colorMap: Record<string, string> = {
 };
 
 function ProductCard({ product, index, isInView }: { product: Product; index: number; isInView: boolean }) {
+  const { locale, t } = useLocale();
+
   return (
     <motion.div
       initial={{ opacity: 0, transform: "translateY(30px)" }}
@@ -42,7 +45,7 @@ function ProductCard({ product, index, isInView }: { product: Product; index: nu
         <span className="text-5xl sm:text-6xl">{product.image}</span>
         {product.badge && (
           <span className="absolute left-3 top-3 rounded-full bg-gray-900 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
-            {product.badge}
+            {t(product.badge)}
           </span>
         )}
         <div className="absolute inset-0 bg-gray-900/0 transition-colors duration-300 group-hover:bg-gray-900/5" />
@@ -52,15 +55,15 @@ function ProductCard({ product, index, isInView }: { product: Product; index: nu
           {product.brand}
         </p>
         <h3 className="text-sm font-medium text-gray-900 transition-colors group-hover:text-gray-600">
-          {product.name}
+          {t(product.name)}
         </h3>
         <div className="mt-1.5 flex items-center gap-2">
           <span className="text-sm font-semibold text-gray-900">
-            {formatCurrency(product.price)}
+            {formatCurrency(product.price, locale)}
           </span>
           {product.originalPrice && (
             <span className="text-xs text-gray-400 line-through">
-              {formatCurrency(product.originalPrice)}
+              {formatCurrency(product.originalPrice, locale)}
             </span>
           )}
         </div>
@@ -75,6 +78,7 @@ function ProductCard({ product, index, isInView }: { product: Product; index: nu
 }
 
 export default function Catalogo() {
+  const { locale, t } = useLocale();
   const { ref, isInView } = useRevealState();
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [search, setSearch] = useState("");
@@ -85,23 +89,23 @@ export default function Catalogo() {
   const filtered = useMemo(() => {
     return products.filter((p) => {
       if (activeCategory !== "Todos" && p.category !== activeCategory) return false;
-      if (search && !p.name.toLowerCase().includes(search.toLowerCase())) return false;
+      if (search && !t(p.name).toLocaleLowerCase(locale).includes(search.toLocaleLowerCase(locale))) return false;
       if (selectedBrand && p.brand !== selectedBrand) return false;
       if (p.price < priceRange[0] || p.price > priceRange[1]) return false;
       return true;
     });
-  }, [activeCategory, search, selectedBrand, priceRange]);
+  }, [activeCategory, search, selectedBrand, priceRange, locale, t]);
 
   return (
-    <section ref={ref} id="catalogo" className="overflow-hidden py-16 sm:py-20 md:py-32">
+    <section ref={ref} className="overflow-hidden py-16 sm:py-20 md:py-32">
       <Container>
         <SectionHeading
-          eyebrow="Catálogo Inteligente"
+          eyebrow={t("Catálogo Inteligente")}
           title={
             <>
-              Explore, filtre,
+              {t("Explore, filtre,")}
               <br />
-              <span className="text-gray-400">encontre.</span>
+              <span className="text-gray-400">{t("encontre.")}</span>
             </>
           }
         />
@@ -112,7 +116,8 @@ export default function Catalogo() {
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 type="text"
-                placeholder="Buscar produto..."
+                placeholder={t("Buscar produto...")}
+                aria-label={t("Buscar produto")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 pl-9 pr-4 text-sm transition-colors focus:border-gray-400 focus:outline-none"
@@ -124,14 +129,14 @@ export default function Catalogo() {
               className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 text-sm transition-colors hover:bg-gray-50"
             >
               <SlidersHorizontal size={14} />
-              Filtros
+              {t("Filtros")}
             </button>
           </div>
 
           <div data-lenis-prevent className="scrollbar-hide flex gap-2 overflow-x-auto pb-2">
             {categories.map((cat) => (
               <button
-                key={cat}
+                key={t(cat)}
                 onClick={() => setActiveCategory(cat)}
                 className={cn(
                   "min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm transition-all duration-200",
@@ -140,7 +145,7 @@ export default function Catalogo() {
                     : "border-gray-200 bg-white text-gray-600 hover:border-gray-400"
                 )}
               >
-                {cat}
+                {t(cat)}
               </button>
             ))}
           </div>
@@ -155,7 +160,7 @@ export default function Catalogo() {
               >
                 <div className="flex flex-wrap gap-6 pb-2 pt-4">
                   <div>
-                    <p className="mb-2 text-xs font-medium text-gray-500">Marca</p>
+                    <p className="mb-2 text-xs font-medium text-gray-500">{t("Marca")}</p>
                     <div className="flex flex-wrap gap-1.5">
                       {brands.map((brand) => (
                         <button
@@ -175,10 +180,11 @@ export default function Catalogo() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="mb-2 text-xs font-medium text-gray-500">
-                      Preço: até {formatCurrency(priceRange[1])}
+                      {t("Preço: até")}{" "}{formatCurrency(priceRange[1], locale)}
                     </p>
                     <input
                       type="range"
+                      aria-label={t("Preço máximo")}
                       min={0}
                       max={600}
                       step={50}
@@ -203,7 +209,7 @@ export default function Catalogo() {
 
         {filtered.length === 0 && (
           <div className="py-16 text-center text-sm text-gray-400">
-            Nenhum produto encontrado com esses filtros.
+            {t("Nenhum produto encontrado com esses filtros.")}
           </div>
         )}
       </Container>
